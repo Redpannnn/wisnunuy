@@ -8,6 +8,8 @@ export const WEDDING_DATA = {
       parent: "Putra dari",
       parentNames: "Bapak Ipda I Ketut Bawa & Ibu Ni luh Ciri Waci",
       photo: "https://raw.githubusercontent.com/Redpannnn/memoraa-upload/main/uploads/wisnu-nuy/20261227-234049-4xjb.jpg",
+      // Tombol Instagram di slide data mempelai (mempelai Wisnu).
+      instagram: "https://www.instagram.com/hafizmahendra21/",
     },
     bride: {
       firstName: "Nuy",
@@ -15,10 +17,10 @@ export const WEDDING_DATA = {
       parent: "Putri dari",
       parentNames: "Bapak Maman D & Ibu Wiwi Aryani",
       photo: "https://raw.githubusercontent.com/Redpannnn/memoraa-upload/main/uploads/wisnu-nuy/20261227-234036-gerz.jpg",
+      // Tombol Instagram di slide data mempelai (mempelai Nuy).
+      instagram: "https://www.instagram.com/nrsydaaa19/",
     },
   },
-  // Foto besar di slide sambutan (slide 2, setelah undangan dibuka).
-  mainPhoto: "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/OPIK-ANDIN/4.jpeg",
   // Musik latar (mulai otomatis saat undangan dibuka).
   music: "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/OPIK-ANDIN/janjisuci.mp3",
   event: {
@@ -27,6 +29,8 @@ export const WEDDING_DATA = {
     // Tanggal utama undangan = tanggal Resepsi (dipakai di cover & slide sambutan).
     dayName: "Minggu",
     dateStr: "3 Januari 2027",
+    // Tombol "Maps" di slide Event — dipakai di kartu Akad & Resepsi.
+    mapUrl: "https://maps.app.goo.gl/GM2n9qDGnr3dF2EWA",
     akad: {
       dayName: "Minggu",
       dateStr: "3 Januari 2027",
@@ -46,12 +50,6 @@ export const WEDDING_DATA = {
   accounts: [
     { bank: "BCA", number: "2370374239", name: "Nur Syaida Umma S.Ak" },
     { bank: "BRI", number: "053801137859505", name: "I Made Wisnu Ari Mahendra" },
-  ],
-  gallery: [
-    "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/OPIK-ANDIN/1.jpeg",
-    "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/OPIK-ANDIN/2.jpeg",
-    "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/OPIK-ANDIN/3.jpeg",
-    "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/OPIK-ANDIN/4.jpeg",
   ],
   // Slide "Our Story" — muncul setelah slide Countdown.
   loveStory: {
