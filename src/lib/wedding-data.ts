@@ -39,7 +39,7 @@ export const WEDDING_DATA = {
       address: "M Khafi 1 Gg. keranji RT 06 RW 06, No.6B",
     },
     resepsi: {
-      time: "11.00 - Selesai",
+      time: "11.00 - 17.00",
       venue: "Kediaman Mempelai Wanita",
       address: "M Khafi 1 Gg. keranji RT 06 RW 06, No.6B",
     },
