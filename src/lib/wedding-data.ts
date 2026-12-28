@@ -7,7 +7,7 @@ export const WEDDING_DATA = {
       fullName: "I Made Wisnu Ari Mahendra",
       parent: "Putra dari",
       parentNames: "Bapak Ipda I Ketut Bawa & Ibu Ni luh Ciri Waci",
-      photo: "https://raw.githubusercontent.com/Redpannnn/memoraa-upload/main/uploads/wisnu-nuy/20261227-234049-4xjb.jpg",
+      photo: "https://raw.githubusercontent.com/Redpannnn/memoraa-upload/main/uploads/wisnu-nuy/WISNU.jpg",
       // Tombol Instagram di slide data mempelai (mempelai Wisnu).
       instagram: "https://www.instagram.com/hafizmahendra21/",
     },
@@ -16,7 +16,7 @@ export const WEDDING_DATA = {
       fullName: "Nur Syaida Umma S.Ak",
       parent: "Putri dari",
       parentNames: "Bapak Maman D & Ibu Wiwi Aryani",
-      photo: "https://raw.githubusercontent.com/Redpannnn/memoraa-upload/main/uploads/wisnu-nuy/20261227-234036-gerz.jpg",
+      photo: "https://raw.githubusercontent.com/Redpannnn/memoraa-upload/main/uploads/wisnu-nuy/NUY.jpg",
       // Tombol Instagram di slide data mempelai (mempelai Nuy).
       instagram: "https://www.instagram.com/nrsydaaa19/",
     },
