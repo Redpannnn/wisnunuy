@@ -3,18 +3,18 @@
 export const WEDDING_DATA = {
   couple: {
     groom: {
-      firstName: "Opik",
-      fullName: "Taufik hidayat",
+      firstName: "Wisnu",
+      fullName: "I Made Wisnu Ari Mahendra",
       parent: "Putra dari",
-      parentNames: "Bapak Uu Suardi & Ibu Sumiyati",
-      photo: "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/OPIK-ANDIN/OPIK.jpg",
+      parentNames: "Bapak Ipda I Ketut Bawa & Ibu Ni luh Ciri Waci",
+      photo: "https://raw.githubusercontent.com/Redpannnn/memoraa-upload/main/uploads/wisnu-nuy/20261227-234049-4xjb.jpg",
     },
     bride: {
-      firstName: "Andin",
-      fullName: "Andini Sri Wawarni",
+      firstName: "Nuy",
+      fullName: "Nur Syaida Umma S.Ak",
       parent: "Putri dari",
-      parentNames: "Bapak Dedi & Ibu Siti Maryam",
-      photo: "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/OPIK-ANDIN/ANDIN.jpg",
+      parentNames: "Bapak Maman D & Ibu Wiwi Aryani",
+      photo: "https://raw.githubusercontent.com/Redpannnn/memoraa-upload/main/uploads/wisnu-nuy/20261227-234036-gerz.jpg",
     },
   },
   // Foto besar di slide sambutan (slide 2, setelah undangan dibuka).
@@ -23,29 +23,29 @@ export const WEDDING_DATA = {
   music: "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/OPIK-ANDIN/janjisuci.mp3",
   event: {
     // Countdown diarahkan ke mulai acara Akad (Jum'at, 8 Januari 2027, 09.00 WIB).
-    date: new Date("2027-01-08T09:00:00+07:00"),
+    date: new Date("2027-01-03T10:00:00+07:00"),
     // Tanggal utama undangan = tanggal Resepsi (dipakai di cover & slide sambutan).
-    dayName: "Sabtu",
-    dateStr: "9 Januari 2027",
+    dayName: "Minggu",
+    dateStr: "3 Januari 2027",
     akad: {
-      dayName: "Jum'at",
-      dateStr: "8 Januari 2027",
-      time: "09.00 - Selesai",
-      venue: "KUA Gekbrong",
-      address: "Jl. Nasional III, Cikahuripan, Kec. Gekbrong, Kabupaten Cianjur, Jawa Barat",
+      dayName: "Minggu",
+      dateStr: "3 Januari 2027",
+      time: "10.00 - Selesai",
+      venue: "Rumah Mempelai Wanita",
+      address: "M Khafi 1 Gg. keranji RT 06 RW 06, No.6B",
     },
     resepsi: {
-      time: "09.00 - Selesai",
+      time: "11.00 - Selesai",
       venue: "Kediaman Mempelai Wanita",
-      address: "Kp. Pasir Tulang",
+      address: "M Khafi 1 Gg. keranji RT 06 RW 06, No.6B",
     },
   },
   guest: {
     name: "Tamu Undangan",
   },
   accounts: [
-    { bank: "BCA", number: "1832807847", name: "Andini sri mawarni" },
-    { bank: "Seabank", number: "901639748853", name: "Taufik hidayat" },
+    { bank: "BCA", number: "2370374239", name: "Nur Syaida Umma S.Ak" },
+    { bank: "BRI", number: "053801137859505", name: "I Made Wisnu Ari Mahendra" },
   ],
   gallery: [
     "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/OPIK-ANDIN/1.jpeg",
@@ -59,26 +59,9 @@ export const WEDDING_DATA = {
     title: "Love Story",
     items: [
       {
-        title: "September 2025 - Awal Bertemu",
-        text: "Semua berawal dari sebuah live TikTok. Aku yang sedang live bersama teman-teman, tiba-tiba dia masuk ke room. Dari yang awalnya tidak saling kenal, menjadi saling sapa. Siapa sangka, dari live yang sederhana itu, Allah pertemukan dua hati.",
-      },
-      {
-        title: "September 2025 - Mulai Dekat",
-        text: "Setelah live itu, dia memberanikan diri untuk DM. Dari DM berlanjut ke WhatsApp. Dari chat biasa, menjadi sleep call setiap malam. Dari yang awalnya hanya teman ngobrol, perlahan menjadi tempat pulang yang paling nyaman.",
-      },
-      {
-        title: "3 Oktober 2025 - Memutuskan Serius",
-        text: "Hanya dalam hitungan hari, dia mengutarakan niatnya. Bukan sekadar main-main, tapi ingin serius dan berkomitmen. Dan sejak hari itu, kami menjalani hubungan dengan satu tujuan, menuju halal.",
-      },
-      {
-        title: "3 Oktober 2026 - Lamaran",
-        text: "Tepat satu tahun setelah kami berkomitmen, dia datang bersama keluarganya untuk bertemu keluargaku. Dengan penuh ketulusan, dia melamarku dan kami bersama-sama menentukan tanggal pernikahan.",
-      },
-      {
-        title: "8 Januari 2027 - Menuju Halal",
-        text: "Dan kini, perjalanan itu akan sampai di babak yang paling indah. Kami siap mengikat janji suci, untuk sehidup sesurga, selamanya.",
+        title: "Sebuah Perjalanan",
+        text: "Kami tidak pernah menyangka bahwa pertemuan sederhana di tahun 2018 menjadi awal dari sebuah perjalanan panjang yang membawa kami sampai di titik ini. Perjalanan kami tidak selalu mudah, namun setiap langkah membawa kami semakin dekat. Kami belajar bahwa cinta bukan tentang kesempurnaan, melainkan tentang menerima dan bertahan. Dan hari ini kami memilih untuk saling menggenggam lebih erat dalam sebuah ikatan yang abadi.",
       },
     ],
-    quote: "Dari live yang tak disengaja, menjadi cinta yang disengaja untuk selamanya.",
   },
 };
