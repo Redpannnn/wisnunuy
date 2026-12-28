@@ -22,7 +22,7 @@ export const WEDDING_DATA = {
     },
   },
   // Musik latar (mulai otomatis saat undangan dibuka).
-  music: "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/OPIK-ANDIN/janjisuci.mp3",
+  music: "https://raw.githubusercontent.com/Redpannnn/memoraa-upload/main/uploads/wisnu-nuy/jadi-debu.mp3",
   event: {
     // Countdown diarahkan ke mulai acara Akad (Jum'at, 8 Januari 2027, 09.00 WIB).
     date: new Date("2027-01-03T10:00:00+07:00"),
