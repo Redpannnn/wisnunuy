@@ -12,11 +12,10 @@ import {
   Gift,
   Send,
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
   Copy,
   Check,
   Loader2,
+  Instagram,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -383,6 +382,16 @@ function CoupleSection() {
               <p className="mt-3 text-[14px] text-[#374151]">
                 {WEDDING_DATA.couple.bride.fullName}
               </p>
+              <a
+                href={WEDDING_DATA.couple.bride.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Instagram ${WEDDING_DATA.couple.bride.firstName}`}
+                className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#8B6F47]/30 bg-[#8B6F47]/10 px-4 py-1.5 text-[11px] tracking-[0.18em] uppercase text-[#8B6F47] transition hover:bg-[#8B6F47]/20"
+              >
+                <Instagram className="w-3.5 h-3.5" />
+                Instagram
+              </a>
               <p className="mt-4 text-[13px] leading-6 text-[#4B5563] font-light">
                 {WEDDING_DATA.couple.bride.parent}
                 <br />
@@ -415,6 +424,16 @@ function CoupleSection() {
               <p className="mt-3 text-[14px] text-[#374151]">
                 {WEDDING_DATA.couple.groom.fullName}
               </p>
+              <a
+                href={WEDDING_DATA.couple.groom.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Instagram ${WEDDING_DATA.couple.groom.firstName}`}
+                className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#8B6F47]/30 bg-[#8B6F47]/10 px-4 py-1.5 text-[11px] tracking-[0.18em] uppercase text-[#8B6F47] transition hover:bg-[#8B6F47]/20"
+              >
+                <Instagram className="w-3.5 h-3.5" />
+                Instagram
+              </a>
               <p className="mt-4 text-[13px] leading-6 text-[#4B5563] font-light">
                 {WEDDING_DATA.couple.groom.parent}
                 <br />
@@ -468,6 +487,16 @@ function EventSection() {
                 </div>
               </div>
             </div>
+            <a
+              href={WEDDING_DATA.event.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Buka lokasi Akad Nikah di Google Maps"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#8B6F47]/30 bg-[#8B6F47]/10 px-3.5 py-1 text-[10px] tracking-[0.18em] uppercase text-[#8B6F47] transition hover:bg-[#8B6F47]/20"
+            >
+              <MapPin className="w-3 h-3" />
+              Maps
+            </a>
           </motion.div>
 
           {/* Resepsi */}
@@ -493,6 +522,16 @@ function EventSection() {
                 </div>
               </div>
             </div>
+            <a
+              href={WEDDING_DATA.event.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Buka lokasi Resepsi di Google Maps"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#8B6F47]/30 bg-[#8B6F47]/10 px-3.5 py-1 text-[10px] tracking-[0.18em] uppercase text-[#8B6F47] transition hover:bg-[#8B6F47]/20"
+            >
+              <MapPin className="w-3 h-3" />
+              Maps
+            </a>
           </motion.div>
         </motion.div>
 
@@ -641,159 +680,6 @@ function LoveStorySection() {
             &ldquo;{story.quote}&rdquo;
           </p>
         </motion.div>
-      </div>
-    </AnimatedSection>
-  );
-}
-
-// ==================== GALLERY SECTION ====================
-function GallerySection() {
-  // Konsep: 1 preview besar (panah next/prev) + strip thumbnail 1 baris scroll samping (4 terlihat).
-  const [active, setActive] = useState(0);
-  const [lightbox, setLightbox] = useState<number | null>(null);
-  const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const stripRef = useRef<HTMLDivElement | null>(null);
-
-  /* Pastikan thumbnail aktif terlihat saat pindah foto.
-     PENTING: jangan pakai scrollIntoView() — ia ikut meng-scroll seluruh
-     halaman (ancestor) sehingga undangan langsung lompat ke gallery saat
-     dibuka. Cukup geser strip thumbnail secara horizontal saja. */
-  useEffect(() => {
-    const strip = stripRef.current;
-    const thumb = thumbRefs.current[active];
-    if (!strip || !thumb) return;
-    const stripRect = strip.getBoundingClientRect();
-    const thumbRect = thumb.getBoundingClientRect();
-    const offsetInStrip =
-      thumbRect.left - stripRect.left + strip.scrollLeft;
-    const target =
-      offsetInStrip - (strip.clientWidth - thumbRect.width) / 2;
-    strip.scrollTo({
-      left: Math.max(0, target),
-      behavior: "smooth",
-    });
-  }, [active]);
-
-  return (
-    <AnimatedSection className="relative w-full py-20 px-6 overflow-hidden">
-      <div className="absolute inset-0 bg-warm-gradient" />
-      <div className="absolute inset-0 opacity-80 bg-radial-overlay" />
-
-      <div className="relative mx-auto w-full max-w-[560px]">
-        <motion.div variants={fadeInUp} className="text-center">
-          <SectionLabel>Gallery</SectionLabel>
-          <p className="heading-serif mt-6 text-[32px] sm:text-[36px] leading-[1.12] font-light">
-            Momen Bahagia
-          </p>
-          <SectionDivider />
-        </motion.div>
-
-        {/* Preview besar dengan panah next/previous — rasio asli foto, tidak di-crop */}
-        <motion.div
-          variants={scaleIn}
-          className="group relative mt-10 cursor-pointer overflow-hidden rounded-[26px]"
-          onClick={() => setLightbox(active)}
-        >
-          <motion.img
-            key={active}
-            src={WEDDING_DATA.gallery[active]}
-            alt={`Preview foto ${active + 1}`}
-            initial={{ opacity: 0, scale: 1.02 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-            className="block h-auto w-full"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/15" />
-          <button
-            type="button"
-            aria-label="Foto sebelumnya"
-            onClick={(e) => {
-              e.stopPropagation();
-              setActive(
-                (prev) =>
-                  (prev - 1 + WEDDING_DATA.gallery.length) %
-                  WEDDING_DATA.gallery.length
-              );
-            }}
-            className="absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/60"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            aria-label="Foto berikutnya"
-            onClick={(e) => {
-              e.stopPropagation();
-              setActive(
-                (prev) => (prev + 1) % WEDDING_DATA.gallery.length
-              );
-            }}
-            className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/60"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </motion.div>
-
-        {/* Thumbnail kecil — 1 baris, 4 terlihat, sisanya scroll ke samping */}
-        <motion.div
-          ref={stripRef}
-          variants={staggerContainer}
-          className="mt-3.5 flex gap-2.5 overflow-x-auto pb-1 no-scrollbar"
-        >
-          {WEDDING_DATA.gallery.map((img, index) => (
-            <motion.button
-              key={index}
-              ref={(el) => {
-                thumbRefs.current[index] = el;
-              }}
-              variants={scaleIn}
-              type="button"
-              aria-label={`Tampilkan foto ${index + 1}`}
-              aria-pressed={active === index}
-              onClick={() => setActive(index)}
-              className={`relative aspect-square w-[calc(25%-7.5px)] shrink-0 overflow-hidden rounded-xl border transition-all duration-300 ${
-                active === index
-                  ? "scale-[1.04] border-[#8B6F47] opacity-100 ring-2 ring-[#8B6F47]/50 ring-offset-1"
-                  : "border-black/5 opacity-65 hover:opacity-100"
-              }`}
-            >
-              <img
-                src={img}
-                alt={`Thumbnail foto ${index + 1}`}
-                className="h-full w-full object-cover"
-              />
-            </motion.button>
-          ))}
-        </motion.div>
-
-        {/* Lightbox */}
-        <AnimatePresence>
-          {lightbox !== null && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
-              onClick={() => setLightbox(null)}
-            >
-              <motion.img
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.8, opacity: 0 }}
-                transition={{ duration: 0.3 }}
-                src={WEDDING_DATA.gallery[lightbox ?? 0]}
-                alt="Full size"
-                className="max-w-full max-h-[85vh] object-contain rounded-xl"
-              />
-              <button
-                className="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white/30 transition"
-                onClick={() => setLightbox(null)}
-              >
-                ✕
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
     </AnimatedSection>
   );
@@ -1234,7 +1120,7 @@ export default function WeddingPage() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
         >
-          {/* Main content area with decorative image */}
+          {/* Main content area (slide sambutan) */}
           <div className="relative w-full py-20 px-6 overflow-hidden">
             <div className="absolute inset-0 bg-warm-gradient" />
             <div className="absolute inset-0 opacity-80 bg-radial-overlay" />
@@ -1276,22 +1162,6 @@ export default function WeddingPage() {
                 </p>
                 <span className="hidden h-px w-10 bg-black/20 sm:block" />
               </motion.div>
-
-              {/* Decorative image */}
-              <motion.div
-                className="mt-8 mx-auto w-full max-w-[300px]"
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 1, duration: 0.8 }}
-              >
-                <div className="img-deco-border rounded-2xl overflow-hidden">
-                  <img
-                    src={WEDDING_DATA.mainPhoto}
-                    alt={`${WEDDING_DATA.couple.bride.firstName} & ${WEDDING_DATA.couple.groom.firstName}`}
-                    className="w-full h-auto object-cover rounded-xl"
-                  />
-                </div>
-              </motion.div>
             </div>
           </div>
 
@@ -1300,7 +1170,6 @@ export default function WeddingPage() {
           <EventSection />
           <CountdownSection />
           <LoveStorySection />
-          <GallerySection />
           <GiftSection />
           <RsvpWishesSection />
           <ClosingSection />
